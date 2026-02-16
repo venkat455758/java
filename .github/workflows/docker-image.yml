@@ -1,0 +1,20 @@
+name: pushon
+on:
+  workflow_dispatch: 
+jobs:
+  status:
+    runs-on: ${{ matrix.os }}
+    martrix:
+      strategy:
+        os: [ubuntu-latest, windows-latest]
+        node: [16, 18]
+        include:
+          os: ubuntu-latest
+          version: 16
+          message: optimizw
+      steps:
+        - name: same
+          run: |
+            echo " os: ${{ matrix.os }}"
+            echo "node: ${{ matrix.node }}"
+            echo "meassage: ${{ matrix.message }}"
